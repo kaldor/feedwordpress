@@ -349,7 +349,9 @@ function syndication_permalink($permalink = '', $post = null, $leavename = false
 
 	if ($munge):
 		$uri = get_syndication_permalink($postId);
-		$permalink = ((strlen($uri) > 0) ? $uri : $permalink);
+		if (is_string($uri) && strlen($uri)) {
+			$permalink = $uri;
+		}
 	endif;
 	return $permalink;
 } /* function syndication_permalink () */
