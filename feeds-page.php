@@ -1164,10 +1164,18 @@ class FeedWordPressFeedsPage extends FeedWordPressAdminPage {
 						// Prepare to display Sample Item
 						$link = new MagpieMockLink(array('simplepie' => $pie, 'magpie' => $rss), $f);
 						$post = new SyndicatedPost(array('simplepie' => $rss->originals[0], 'magpie' => $rss->items[0]), $link);
+						$permalink = esc_url( $post->post['meta']['syndication_permalink'] ?? '' );
+						$title = esc_html( $post->post['post_title'] );
 						?>
 						<h3>Sample Item</h3>
 						<ul>
-						<li><strong>Title:</strong> <a href="<?php echo esc_url( $post->post['meta']['syndication_permalink'] ); ?>"><?php echo esc_html( $post->post['post_title'] ); ?></a></li>
+						<li><strong>Title:</strong>
+							<?php if ( '' !== $permalink ) : ?>
+								<a href="<?php echo $permalink; ?>"><?php echo $title; ?></a>
+							<?php else : ?>
+								<?php echo $title; ?>
+							<?php endif; ?>
+						</li>
 						<li><strong>Date:</strong> <?php print esc_html( date('d-M-y g:i:s a', $post->published() ) ); ?></li>
 						</ul>
 						<div class="entry">
